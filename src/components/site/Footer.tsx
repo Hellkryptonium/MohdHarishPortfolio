@@ -1,15 +1,20 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { contactEmail, githubUrl, linkedinUrl } from '@/lib/site';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-8">
-        <p>Mohd Harish. Software engineer and computer science student.</p>
-        <div className="flex gap-5">
-          <Link href="/about" className="hover:text-foreground">About</Link>
-          <a href="mailto:harishjs1006@gmail.com" className="hover:text-foreground">Email</a>
-          <a href="https://www.linkedin.com/in/mohd-harish-126a58256/" target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
+    <footer className="site-footer">
+      <div className="wrap footer-row">
+        <div>
+          <Link href="/#home" className="footer-name">Mohd Harish</Link>
+          <p>Computer science student · Greater Noida</p>
         </div>
+        <nav aria-label="Social and contact links">
+          <a href={githubUrl}>GitHub</a>
+          <a href={linkedinUrl}><Image src="/assets/figma/linkedin.svg" alt="" width={24} height={24} /> LinkedIn</a>
+          <a href={`mailto:${contactEmail}`}>Email</a>
+        </nav>
       </div>
     </footer>
   );

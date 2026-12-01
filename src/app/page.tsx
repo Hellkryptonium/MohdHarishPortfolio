@@ -1,22 +1,180 @@
-import Link from 'next/link';
+import Image from 'next/image';
 import ProjectCard from '@/components/portfolio/ProjectCard';
-import Experience from '@/components/portfolio/Experience';
-import Skills from '@/components/portfolio/Skills';
-import Profiles from '@/components/portfolio/Profiles';
-import { achievements, otherProjects, projects } from '@/lib/portfolio';
+import { activities, codingProfiles, commits, contributions, credentials, experience, hackathons, leetCode, moreWork, projects, skillGroups } from '@/lib/portfolio';
+import { contactEmail, githubUrl, linkedinUrl, resumeUrl } from '@/lib/site';
+
+function SectionTitle({ title }: { title: string }) {
+  return <h2 className="section-title">{title}</h2>;
+}
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 lg:px-8">
-      <section className="grid min-h-[calc(100vh-5rem)] content-center gap-10 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-        <div><p className="label mb-7">Mohd Harish / Software Engineer</p><h1 className="max-w-4xl text-5xl font-semibold tracking-[-0.04em] sm:text-7xl">I build software systems across backend engineering, cloud infrastructure, AI, and cybersecurity.</h1><p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">Computer Science student focused on understanding systems deeply and shipping useful, maintainable software.</p><div className="mt-9 flex flex-wrap gap-5 text-sm font-semibold"><Link href="/work" className="bg-foreground px-5 py-3 text-background transition-colors hover:bg-primary">View my work <span aria-hidden="true">-&gt;</span></Link><a href="https://github.com/Hellkryptonium" target="_blank" rel="noreferrer" className="border border-border px-5 py-3 hover:border-foreground">GitHub <span aria-hidden="true">-&gt;</span></a></div></div>
-        <div className="self-end border-l-2 border-primary pl-5 lg:mb-12"><p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Current status</p><p className="mt-3 max-w-xs text-base leading-7">Currently building Horizon AI Runtime and mentoring students through the Galgotias Web Development Club.</p></div>
+    <>
+      <section id="home" className="hero">
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">CSE student · Greater Noida</p>
+            <h1>Mohd <span>Harish<span className="name-period">.</span></span></h1>
+            <p className="hero-intro">I build AI infrastructure, agentic tools, and apps I’d use myself.</p>
+            <div className="actions">
+              <a className="outline-button solid" href="#work">Selected work</a>
+              <a className="outline-button" href={resumeUrl} target="_blank" rel="noreferrer">Résumé<span className="sr-only"> (PDF, opens in a new tab)</span></a>
+            </div>
+          </div>
+          <div className="hero-geometry" aria-hidden="true"><span /><span /><span /></div>
+        </div>
       </section>
-      <section id="work" className="border-t border-border py-20 sm:py-28"><div className="mb-12 flex items-end justify-between gap-5"><div><p className="label">Selected work</p><h2 className="section-heading">Systems I have built.</h2></div><Link href="/work" className="hidden text-sm font-semibold text-primary hover:text-foreground sm:block">View all work -&gt;</Link></div><ProjectCard project={projects[0]} featured /><div className="mt-16 grid gap-12 md:grid-cols-2"><ProjectCard project={projects[1]} /><ProjectCard project={projects[2]} /></div></section>
-      <Experience /><Skills /><Profiles />
-      <section className="border-t border-border py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.75fr_1.5fr]"><div><p className="label">Achievements</p><h2 className="section-heading">Proof of consistent practice.</h2></div><ul className="grid gap-4 sm:grid-cols-2">{achievements.map((achievement) => <li key={achievement} className="border-b border-border pb-4 text-lg">{achievement}</li>)}</ul></div></section>
-      <section className="border-t border-border py-20 sm:py-28"><p className="label">Other things I&apos;ve built</p><div className="mt-8">{otherProjects.map((project) => <ProjectCard key={project.name} project={project} />)}</div></section>
-      <section className="border-t-2 border-foreground py-20 sm:py-28"><p className="label">Get in touch</p><h2 className="mt-5 max-w-2xl text-4xl font-semibold tracking-tight sm:text-6xl">Let&apos;s build something thoughtful.</h2><a href="mailto:harishjs1006@gmail.com" className="mt-8 inline-block text-primary hover:text-foreground">harishjs1006@gmail.com -&gt;</a></section>
-    </div>
+
+      <div className="wrap portfolio">
+        <section id="work" className="portfolio-section selected-work">
+          <div className="section-heading-row">
+            <SectionTitle title="Selected work" />
+            <a className="text-link" href={githubUrl}>View GitHub</a>
+          </div>
+          <div className="project-grid">
+            {projects.map(project => <ProjectCard key={project.name} project={project} featured={project.featured} />)}
+          </div>
+          <details className="more-work">
+            <summary>More builds</summary>
+            <ul>
+              {moreWork.map(project => (
+                <li key={project.name}>
+                  <strong>{project.href ? <a href={project.href}>{project.name}</a> : project.name}</strong>
+                  <span>{project.description}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+
+        <section id="profiles" className="portfolio-section">
+          <SectionTitle title="Practice" />
+          <div className="practice-grid">
+            <article className="detail-panel">
+              <h3>Competitive programming</h3>
+              <div className="panel-copy">
+                <a href={leetCode.url}>LeetCode @hell_233</a>
+                <dl className="practice-stats">
+                  <div><dt>Problems solved</dt><dd>{leetCode.solved}</dd></div>
+                  <div><dt>Contest rating</dt><dd>{leetCode.rating.toLocaleString('en-IN')}</dd></div>
+                  <div><dt>Contests</dt><dd>{leetCode.contests}</dd></div>
+                </dl>
+                <p className="period">Snapshot · <time dateTime={leetCode.checkedOn}>1 Dec 2026</time></p>
+              </div>
+              <ul className="record-list coding-profiles">
+                {codingProfiles.map(profile => (
+                  <li key={profile.href}><a href={profile.href}>{profile.name} @{profile.handle}</a></li>
+                ))}
+              </ul>
+            </article>
+            <article className="detail-panel">
+              <h3>Recent GitHub commits</h3>
+              <ul className="record-list">
+                {commits.map(commit => (
+                  <li key={commit.href}>
+                    <p className="period"><time dateTime={commit.date}>{commit.date}</time> · {commit.project}</p>
+                    <a href={commit.href}>{commit.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="about" className="portfolio-section">
+          <SectionTitle title="About me" />
+          <div className="about-grid">
+            <div className="about-copy">
+              <p>I’m Harish, a B.Tech CSE student at Galgotias University, expecting to graduate in 2028. I like working on the parts of an app you don’t see at first, like how it chooses a machine to run on or why it flags an email.</p>
+              <p>I also contribute to open source, including tools for scientific software and code examples for students.</p>
+            </div>
+            <aside id="experience" className="experience">
+              <h3>Experience</h3>
+              {experience.map(item => <div className="experience-item" key={item.role}>
+                <p className="period">{item.period}</p><h4>{item.role}</h4><p>{item.organization}</p>
+                {item.detail && <p>{item.detail}</p>}
+              </div>)}
+            </aside>
+          </div>
+        </section>
+
+        <div className="portfolio-section practice-grid paired-sections">
+          <section id="hackathons">
+            <SectionTitle title="Hackathons" />
+            <ul className="detail-panel record-list">
+              {hackathons.map(item => (
+                <li key={item.title}>
+                  <p className="period">{item.label}</p>
+                  <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+                  <p>{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section id="open-source">
+            <SectionTitle title="Open source" />
+            <ul className="detail-panel record-list">
+              {contributions.map(contribution => (
+                <li key={contribution.href}>
+                  <p className="period">{contribution.status}</p>
+                  <h3><a href={contribution.href}>{contribution.name}</a></h3>
+                  <p>{contribution.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section id="activity" className="portfolio-section">
+          <SectionTitle title="Activity" />
+          <div className="practice-grid">
+            <article className="detail-panel">
+              <h3>Volunteering and awards</h3>
+              <ul className="record-list">
+                {activities.map(item => (
+                  <li key={item.title}>
+                    <p className="period">{item.label}</p>
+                    <h4>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h4>
+                    <p>{item.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <article className="detail-panel" id="credentials">
+              <h3>Selected certificates</h3>
+              <ul className="record-list">
+                {credentials.map(item => (
+                  <li key={item.name}>
+                    <h4>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</h4>
+                    <p>{item.issuer} · {item.date}</p>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="skills" className="portfolio-section">
+          <SectionTitle title="Skills" />
+          <div className="skill-grid">
+            {Object.entries(skillGroups).map(([name, skills]) => (
+              <article className="skill-box" key={name}><h3>{name}</h3><p>{skills.join(' · ')}</p></article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="portfolio-section contact">
+          <SectionTitle title="Contact" />
+          <div className="contact-row">
+            <p>Get in touch about a project, research collaboration, or engineering internship.</p>
+            <div className="contact-box">
+              <a href={`mailto:${contactEmail}`}><Image src="/assets/figma/email.svg" alt="" width={32} height={32} /> Email</a>
+              <a href={githubUrl}><Image src="/assets/figma/github.svg" alt="" width={32} height={32} /> GitHub</a>
+              <a href={linkedinUrl}><Image src="/assets/figma/linkedin.svg" alt="" width={32} height={32} /> LinkedIn</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
