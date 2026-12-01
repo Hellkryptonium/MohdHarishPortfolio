@@ -8,11 +8,13 @@ export type Project = {
   live: string;
   code: string;
   demo?: string;
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
     name: 'Horizon AI Runtime',
+    featured: true,
     description: 'A control plane that uses worker availability, RAM, and VRAM to recommend where an inference job should run.',
     technologies: ['TypeScript', 'Node.js', 'PostgreSQL'],
     image: { src: '/assets/images/projects/horizon-preview.webp', alt: 'Horizon’s public site introducing its distributed AI compute runtime' },
@@ -61,8 +63,8 @@ export const moreWork = [
 ];
 
 export const contributions = [
-  { name: 'Spack #53264', href: 'https://github.com/spack/spack/pull/53264' },
-  { name: 'CodeYourFuture #1444', href: 'https://github.com/CodeYourFuture/curriculum/pull/1444' },
+  { name: 'Spack #53264', status: 'Open pull request', detail: 'Added output format selection for dependency and dependent queries.', href: 'https://github.com/spack/spack/pull/53264' },
+  { name: 'CodeYourFuture #1444', status: 'Merged pull request', detail: 'Replaced a curriculum diagram with editable Mermaid source.', href: 'https://github.com/CodeYourFuture/curriculum/pull/1444' },
 ];
 
 export const leetCode = {
@@ -73,15 +75,24 @@ export const leetCode = {
   checkedOn: '2026-12-01',
 };
 
+export const codingProfiles = [
+  { name: 'Codolio', handle: 'hellkenick', href: 'https://codolio.com/profile/hellkenick' },
+  { name: 'Codeforces', handle: 'hellrkyptonium', href: 'https://codeforces.com/profile/hellrkyptonium' },
+];
+
 export const commits = [
   { project: 'GlycoTwin', title: 'Fixed a watch beta crash on startup', date: '2026-11-21', href: githubUrl + '/glycotwin/commit/939a66946914e558d3998131c07335ff3a979d05' },
   { project: 'BestBasket', title: 'Added prototype features', date: '2026-11-04', href: githubUrl + '/BestBasket/commit/d634e2b6b4b82c949801eed8c7c8acff722f93ff' },
   { project: 'Horizon AI Runtime', title: 'Fixed the worker agent', date: '2026-10-15', href: githubUrl + '/horizon-ai-runtime/commit/47fdabf68242bf0c5d12ab3310c6d4acaa47d933' },
 ];
 
+export const hackathons = [
+  { title: 'Smart India Hackathon university qualifier', label: 'Sep 2026 · Built', detail: 'I led a six-person team and built ThreatTrace in a 36-hour hackathon. We finished in the university’s top 16.', href: 'https://youtu.be/SmNgXueVuFM' },
+  { title: 'IEEE WIE HackEarth', label: 'Team selected', detail: 'Our team was selected with GlycoTwin, a machine learning research prototype.' },
+];
+
 export const activities = [
   { title: 'Ōta TOKYO Delhi', label: 'Nov 2026 · Volunteered', detail: 'I helped run stage AV, met cosplayers, and saw the concerts from backstage.', href: 'https://otatokyo.jp/' },
-  { title: 'Smart India Hackathon university qualifier', label: 'Sep 2026 · Built', detail: 'I led a six-person team and built ThreatTrace in a 36-hour hackathon. We finished in the university’s top 16.', href: 'https://youtu.be/SmNgXueVuFM' },
   { title: 'Siemens selection', label: 'Recognition', detail: 'Siemens selected me as one of 10 students from Galgotias University.' },
   { title: 'Bitcoin India Tour 2.0', label: 'Apr 2025 · Award', detail: 'First place in the quiz hosted by TechnoJam at Galgotias University.' },
   { title: 'Money Matters', label: 'Apr 2025 · Award', detail: 'My team won the three-round finance quiz hosted by Galgotias University’s FinFluence club.' },

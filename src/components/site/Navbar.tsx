@@ -1,31 +1,40 @@
-import Image from 'next/image';
+'use client';
+
 import Link from 'next/link';
-import { githubUrl, resumeUrl } from '@/lib/site';
+import { useRef } from 'react';
+import { resumeUrl } from '@/lib/site';
 
 const links = [
-  { href: '/#home', label: 'home' },
-  { href: '/#work', label: 'projects' },
-  { href: '/#activity', label: 'activity' },
-  { href: '/#about', label: 'about' },
-  { href: '/#contact', label: 'contact' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#about', label: 'About' },
+  { href: '/#activity', label: 'Activity' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
 export default function Navbar() {
+  const menu = useRef<HTMLDetailsElement>(null);
+
   return (
     <header className="site-header">
-      <aside className="social-rail" aria-label="GitHub profile">
-        <a href={githubUrl} aria-label="GitHub"><Image src="/assets/figma/github.svg" alt="" width={32} height={32} /></a>
-      </aside>
       <nav className="wrap top-nav" aria-label="Primary">
-        <Link className="wordmark" href="/#home">
-          <Image src="/assets/figma/mark.svg" width={16} height={16} alt="" /> Mohd Harish
-        </Link>
+        <Link className="wordmark" href="/#home" aria-label="Mohd Harish home"><span aria-hidden="true">MH.</span></Link>
         <div className="nav-links">
-          {links.map(link => (
-            <Link key={link.href} href={link.href}><span aria-hidden="true">#</span>{link.label}</Link>
-          ))}
+          {links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
         </div>
-        <a className="outline-button resume-nav" href={resumeUrl} target="_blank" rel="noreferrer" aria-label="Résumé (PDF, opens in a new tab)">Resume</a>
+        <a className="nav-resume" href={resumeUrl} target="_blank" rel="noreferrer" aria-label="Résumé (PDF, opens in a new tab)">Résumé</a>
+        <details className="mobile-nav" ref={menu} onKeyDown={event => {
+          if (event.key === 'Escape' && menu.current?.open) {
+            menu.current.open = false;
+            menu.current.querySelector('summary')?.focus();
+          }
+        }}>
+          <summary>Menu</summary>
+          <div>{links.map(link => (
+            <Link key={link.href} href={link.href} onClick={() => {
+              if (menu.current) menu.current.open = false;
+            }}>{link.label}</Link>
+          ))}</div>
+        </details>
       </nav>
     </header>
   );
