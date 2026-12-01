@@ -1,129 +1,97 @@
+import { githubUrl } from './site';
+
 export type Project = {
   name: string;
-  title: string;
   description: string;
   technologies: string[];
-  live?: string;
-  github?: string;
+  image: { src: string; alt: string };
+  live: string;
+  code: string;
   demo?: string;
-  image?: string;
-  highlights: string[];
-  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    name: 'ThreatTrace',
-    title: 'Cybersecurity Threat Detection & Forensic Intelligence Platform',
-    description: 'Evidence-first platform for analyzing suspicious emails using phishing detection, malware scanning, threat intelligence, and event-driven processing.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Express', 'BERT', 'Google Cloud', 'Google Pub/Sub', 'ClamAV'],
-    live: 'https://threattrace.me',
-    image: '/assets/images/projects/ThreatTrace.png',
-    highlights: ['Production deployment', 'BERT phishing detection', 'ClamAV scanning', 'Gmail and Outlook triggers', 'Event-driven cloud processing'],
-    featured: true,
-  },
-  {
     name: 'Horizon AI Runtime',
-    title: 'Distributed AI Compute Platform',
-    description: 'A distributed inference platform that connects underutilized computing resources to run AI models through intelligent, resource-aware scheduling.',
-    technologies: ['Next.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'WebSockets', 'Ollama'],
+    description: 'A control plane that uses worker availability, RAM, and VRAM to recommend where an inference job should run.',
+    technologies: ['TypeScript', 'Node.js', 'PostgreSQL'],
+    image: { src: '/assets/images/projects/horizon-preview.webp', alt: 'Horizon’s public site introducing its distributed AI compute runtime' },
     live: 'https://horizonruntimeai.tech/',
-    github: 'https://github.com/Hellkryptonium/horizon-ai-runtime',
-    demo: 'https://youtu.be/3YVfK_uPvJU?si=27Fy0rU4w7kx00s5',
-    highlights: ['Worker registration', 'Resource-aware scheduling', 'Deployment management', 'Remote inference', 'Heterogeneous machine support'],
-    featured: true,
+    code: githubUrl + '/horizon-ai-runtime',
+    demo: 'https://youtu.be/3YVfK_uPvJU',
   },
   {
-    name: 'PulsePay',
-    title: 'Closed-loop digital wallet',
-    description: 'Closed-loop digital wallet supporting device-independent transfers and secure credential handling.',
-    technologies: ['Flutter', 'Firebase', 'Google Cloud', 'Argon2', 'bcrypt'],
-    github: 'https://github.com/Hellkryptonium/pulsepay',
-    demo: 'https://drive.google.com/file/d/16cPX8Y9LH9wYKBG3lrrwPao5TB3fzVkI/view?usp=drive_link',
-    highlights: ['Six-member team', 'Hackathon winner', 'Cloud architecture', 'Secure credential handling'],
-  },
-];
-
-export const otherProjects: Project[] = [
-  {
-    name: 'CodeYourFuture',
-    title: 'Open-source curriculum contribution',
-    description: 'Merged open-source contribution improving curriculum documentation with Mermaid diagrams.',
-    technologies: ['Open Source', 'Markdown', 'Mermaid'],
-    github: 'https://github.com/CodeYourFuture/curriculum/pull/1444',
-    highlights: ['Merged pull request', 'Improved technical documentation', 'Open-source collaboration'],
-  },
-];
-
-export const experience = [
-  {
-    role: 'Senior Web Development Mentor',
-    company: 'Galgotias Web Development Club',
-    period: '2026 - Present',
-    details: ['Mentor students in frontend, backend, REST APIs, databases, authentication, debugging, and deployment through hands-on technical sessions.', 'Guide students through designing, implementing, and deploying full-stack applications.'],
+    name: 'ThreatTrace',
+    description: 'An email investigation tool combining message parsing, phishing signals, and attachment scans.',
+    technologies: ['Next.js', 'BERT', 'ClamAV'],
+    image: { src: '/assets/images/projects/threattrace-preview.webp', alt: 'ThreatTrace’s public site showing an example email investigation' },
+    live: 'https://threattrace.me/',
+    code: githubUrl + '/ThreatTrace',
+    demo: 'https://youtu.be/SmNgXueVuFM',
   },
   {
-    role: 'Team Lead',
-    company: 'Smart India Hackathon 2026',
-    period: '2026',
-    link: 'https://lnkd.in/p/dwdKtBcr',
-    details: ['Led a six-member engineering team building ThreatTrace.', 'Coordinated architecture, implementation, integration, ML inference, testing, and deployment.', 'Ranked Top 16 in university-level SIH 2026 pre-qualifiers.'],
-  },
-  {
-    role: 'Full Stack Developer',
-    company: 'SkillYug',
-    period: 'Aug 2025 - Oct 2025',
-    details: ['Implemented secure email and OTP authentication using EmailJS.', 'Contributed to Next.js routing and backend integrations.'],
-  },
-  {
-    role: 'Customer Service Executive Intern',
-    company: 'Tech Mahindra',
-    period: 'Aug 2025 - Sep 2025',
-    details: [],
+    name: 'GlycoTwin',
+    description: 'A research prototype comparing diabetes risk models and threshold trade-offs on cross-sectional NHANES data.',
+    technologies: ['Python', 'scikit-learn', 'XGBoost'],
+    image: { src: '/assets/images/projects/glycotwin-preview.webp', alt: 'GlycoTwin’s public homepage presenting the diabetes research project' },
+    live: 'https://glycotwin.me/',
+    code: githubUrl + '/glycotwin',
   },
 ];
 
 export const skillGroups = {
-  Languages: ['C++', 'Java', 'Python', 'JavaScript', 'TypeScript', 'Dart', 'Rust', 'Solidity'],
-  'Web & Backend': ['React', 'Next.js', 'Node.js', 'Express.js', 'REST APIs', 'Authentication'],
-  Databases: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Firebase', 'Firestore'],
-  'Cloud & Infrastructure': ['Google Cloud', 'AWS', 'Docker', 'Firebase Cloud Functions', 'Google Pub/Sub', 'Vercel', 'Render', 'Git', 'GitHub'],
-  'AI / Security': ['Machine Learning', 'BERT', 'Phishing Detection', 'ClamAV', 'Cybersecurity', 'Cryptography'],
-  'Core CS': ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks', 'Distributed Systems'],
+  Languages: ['TypeScript', 'Python', 'Java', 'C++', 'Swift'],
+  'Backend & web': ['Next.js', 'Node.js', 'Express', 'REST APIs'],
+  Databases: ['PostgreSQL', 'MongoDB', 'Redis', 'Firebase'],
+  'Cloud & tools': ['Docker', 'Google Cloud', 'Git', 'Vercel'],
+  'ML & security': ['scikit-learn', 'XGBoost', 'BERT', 'ClamAV'],
 };
 
-export const achievements = [
-  '593+ LeetCode problems solved',
-  'LeetCode rating: 1,749',
-  'Top 16 SIH 2026 university pre-qualifiers',
-  'Winner, Bitcoin India Tour 2.0 Quiz Competition',
-  'CodeYourFuture merged open-source contribution',
+export const experience = [
+  { role: 'Web Development Mentor', organization: 'Galgotias Web Development Club', period: '2026–present', detail: 'I help students design APIs, debug full-stack apps, and ship their first deployments.' },
+  { role: 'Full Stack Developer', organization: 'SkillYug', period: 'Aug–Oct 2025', detail: 'I built email and one-time password authentication and worked on Next.js routes and backend integrations.' },
+  { role: 'Customer Service Executive Intern', organization: 'Tech Mahindra', period: 'Aug–Sep 2025' },
 ];
 
-export const profiles = [
-  {
-    name: 'LeetCode',
-    handle: 'hell_233',
-    detail: '593+ solved · Contest rating 1,749',
-    href: 'https://leetcode.com/u/hell_233/',
-  },
-  {
-    name: 'SIH 2026',
-    handle: 'ThreatTrace team lead',
-    detail: 'Top 16 university pre-qualifiers',
-    href: 'https://youtu.be/SmNgXueVuFM?si=3wU7Sm6mGRZxfrf3',
-  },
+export const moreWork = [
+  { name: 'PulsePay', description: 'Flutter digital wallet', href: githubUrl + '/pulsepay' },
+  { name: 'BestBasket', description: 'iOS grocery prototype using mock data', href: githubUrl + '/BestBasket' },
+  { name: 'GeoLocApp', description: 'Native Android app for geofence alarms', href: githubUrl + '/GeoLocApp' },
+  { name: 'Campusly', description: 'In development' },
 ];
 
-export const education = {
-  institution: 'Galgotias University',
-  location: 'Greater Noida, India',
-  degree: 'Bachelor of Technology in Computer Science & Engineering',
-  period: '2024 - 2028',
-  result: 'CGPA: 8.75/10',
+export const contributions = [
+  { name: 'Spack #53264', href: 'https://github.com/spack/spack/pull/53264' },
+  { name: 'CodeYourFuture #1444', href: 'https://github.com/CodeYourFuture/curriculum/pull/1444' },
+];
+
+export const leetCode = {
+  url: 'https://leetcode.com/u/hell_233/',
+  solved: 599,
+  rating: 1749,
+  contests: 25,
+  checkedOn: '2026-12-01',
 };
 
-export const certifications = [
-  { name: 'GitHub Foundations', href: 'https://www.credly.com/badges/8dcafaa2-3583-4ca0-a069-ff8c4b36edc5/print' },
-  { name: 'AWS Academy Cloud Architecting', href: 'https://drive.google.com/file/d/16cPX8Y9LH9wYKBG3lrrwPao5TB3fzVkI/view?usp=drive_link' },
+export const commits = [
+  { project: 'GlycoTwin', title: 'Fixed a watch beta crash on startup', date: '2026-11-21', href: githubUrl + '/glycotwin/commit/939a66946914e558d3998131c07335ff3a979d05' },
+  { project: 'BestBasket', title: 'Added prototype features', date: '2026-11-04', href: githubUrl + '/BestBasket/commit/d634e2b6b4b82c949801eed8c7c8acff722f93ff' },
+  { project: 'Horizon AI Runtime', title: 'Fixed the worker agent', date: '2026-10-15', href: githubUrl + '/horizon-ai-runtime/commit/47fdabf68242bf0c5d12ab3310c6d4acaa47d933' },
+];
+
+export const activities = [
+  { title: 'Ōta TOKYO Delhi', label: 'Nov 2026 · Volunteered', detail: 'I helped run stage AV, met cosplayers, and saw the concerts from backstage.', href: 'https://otatokyo.jp/' },
+  { title: 'Smart India Hackathon university qualifier', label: 'Sep 2026 · Built', detail: 'I led a six-person team and built ThreatTrace in a 36-hour hackathon. We finished in the university’s top 16.', href: 'https://youtu.be/SmNgXueVuFM' },
+  { title: 'Siemens selection', label: 'Recognition', detail: 'Siemens selected me as one of 10 students from Galgotias University.' },
+  { title: 'Bitcoin India Tour 2.0', label: 'Apr 2025 · Award', detail: 'First place in the quiz hosted by TechnoJam at Galgotias University.' },
+  { title: 'Money Matters', label: 'Apr 2025 · Award', detail: 'My team won the three-round finance quiz hosted by Galgotias University’s FinFluence club.' },
+];
+
+export const credentials = [
+  { name: 'MERN Stack Certificate of Completion', issuer: 'Apna College', date: 'Jul 2026' },
+  { name: 'GitHub Foundations', issuer: 'GitHub', date: 'Jun 2025', href: 'https://www.credly.com/badges/8dcafaa2-3583-4ca0-a069-ff8c4b36edc5/public_url' },
+  { name: 'Automation Developer Associate Training', issuer: 'UiPath Academy', date: 'Mar 2025' },
+  { name: 'AWS Academy Cloud Architecting', issuer: 'AWS Academy', date: 'Dec 2024' },
+  { name: 'AWS Academy Cloud Foundations', issuer: 'AWS Academy', date: 'Dec 2024' },
+  { name: 'Android Developer Virtual Internship', issuer: 'AICTE', date: 'Dec 2024' },
 ];

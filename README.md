@@ -5,7 +5,7 @@ Portfolio V2 is a lightweight Next.js portfolio for Mohd Harish, a software engi
 ## Stack
 
 - Next.js 16 App Router with Turbopack
-- React 19 and TypeScript 7
+- React 19 and TypeScript 5
 - Tailwind CSS 4
 
 ## Structure
@@ -13,22 +13,21 @@ Portfolio V2 is a lightweight Next.js portfolio for Mohd Harish, a software engi
 ```text
 src/
   app/                 Routes and metadata
-  components/portfolio Reusable work, experience, and skills components
+  components/portfolio Project cards
   components/site      Navigation and footer
-  lib/                 Typed portfolio content
-  lib/                 Typed portfolio content and live data fetchers
+  lib/                 Typed portfolio content and shared URLs
 ```
 
-Public routes are `/`, `/work`, `/about`, and `/resume`.
+The portfolio lives at `/`. The legacy `/work` and `/about` links redirect to sections on that page. `/resume` redirects to the PDF.
 
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The public portfolio renders without external services. Competitive-programming ratings and recent public GitHub activity are fetched server-side with cached fallbacks.
+The homepage renders using local data, fonts, and images.
 
 ## Validation
 

@@ -1,37 +1,29 @@
-import '../styles/globals.css'; // Corrected to relative path
-import { Inter } from 'next/font/google';
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
+import { siteOrigin } from '@/lib/site';
+import '../styles/globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const firaCode = localFont({ src: './fonts/fira-code.ttf', weight: '300 700', display: 'swap', variable: '--font-code' });
+const description = 'Mohd Harish is a computer science student in Greater Noida building AI infrastructure, email security tools, and applied machine learning projects.';
 
-export const metadata = {
-  title: 'Mohd Harish - Software Engineer',
-  description: 'Computer Science student building software across backend engineering, cloud infrastructure, AI, and cybersecurity.',
-  keywords: ['Mohd Harish', 'Software Engineer', 'Backend Engineering', 'Cybersecurity', 'Next.js'],
-  openGraph: {
-    title: 'Mohd Harish - Software Engineer',
-    description: 'Computer Science student building software across backend engineering, cloud infrastructure, AI, and cybersecurity.',
-    url: 'https://mohdharish.xyz',
-    siteName: 'Mohd Harish',
-    type: 'website',
-  },
-  icons: {
-    icon: '/assets/images/fav-icon.png',
-    apple: '/assets/images/fav-icon.png',
-  },
+export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
+  title: 'Mohd Harish | Engineering Portfolio',
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', title: 'Mohd Harish | Engineering Portfolio', description, url: '/' },
+  icons: { icon: '/assets/images/fav-icon.png' },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} font-sans`}>
-      <body className="flex min-h-screen flex-col bg-background">
+    <html lang="en" className={firaCode.variable}>
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <Navbar />
-        <main className="flex-1 pt-20">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
       </body>
     </html>
