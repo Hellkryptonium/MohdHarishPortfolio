@@ -8,7 +8,7 @@ const links = [
   { href: '/#work', label: 'Work' },
   { href: '/#research', label: 'Research' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/#open-source', label: 'Open source' },
+  { href: '/#activity', label: 'Activity' },
   { href: '/#contact', label: 'Contact' },
 ];
 

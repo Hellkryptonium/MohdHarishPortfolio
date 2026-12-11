@@ -1,14 +1,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import ProjectCard from '@/components/portfolio/ProjectCard';
-import { achievements, activities, codingProfiles, contributions, credentials, education, experience, leetCode, moreWork, projects, research, skillGroups } from '@/lib/portfolio';
+import ExternalLink from '@/components/site/ExternalLink';
+import { getGitHubActivity } from '@/lib/live';
+import { achievements, activities, codingProfiles, codingProfilesCheckedOn, contributions, credentials, credlyProfileUrl, education, experience, moreWork, projects, research, skillGroups } from '@/lib/portfolio';
 import { contactEmail, githubUrl, linkedinUrl, resumeUrl, siteOrigin } from '@/lib/site';
+
+const activityDate = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' });
 
 function SectionTitle({ title }: { title: string }) {
   return <h2 className="section-title">{title}</h2>;
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const githubActivity = await getGitHubActivity();
   const personData = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -43,7 +48,7 @@ export default function HomePage() {
         <section id="work" className="portfolio-section selected-work">
           <div className="section-heading-row">
             <SectionTitle title="Selected work" />
-            <a className="text-link" href={githubUrl}>View GitHub</a>
+            <ExternalLink className="text-link" href={githubUrl}>View GitHub</ExternalLink>
           </div>
           <div className="project-grid">
             {projects.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index === 0} />)}
@@ -76,45 +81,68 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="open-source" className="portfolio-section">
-          <SectionTitle title="Open source" />
-          <ul className="record-list open-source-list">
-            {contributions.map(contribution => (
-              <li key={contribution.href}>
-                <p className="period">{contribution.status}</p>
-                <h3><a href={contribution.href}>{contribution.name}</a></h3>
-                <p>{contribution.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="education" className="portfolio-section">
-          <SectionTitle title="Education &amp; competitive programming" />
+        <section id="activity" className="portfolio-section">
+          <SectionTitle title="Developer activity" />
           <div className="practice-grid">
-            <article className="detail-panel">
-              <h3>{education.degree}</h3>
-              <div className="panel-copy">
-                <p>{education.institution}</p>
-                <p>{education.period} · {education.location}</p>
-              </div>
-            </article>
             <article className="detail-panel" id="profiles">
               <h3>Competitive programming</h3>
-              <div className="panel-copy">
-                <a href={leetCode.url}>LeetCode @hell_233</a>
-                <dl className="practice-stats">
-                  <div><dt>Problems solved</dt><dd>{leetCode.solved}</dd></div>
-                  <div><dt>Contest rating</dt><dd>{leetCode.rating.toLocaleString('en-IN')}</dd></div>
-                  <div><dt>Contests</dt><dd>{leetCode.contests}</dd></div>
-                </dl>
-                <p className="period">Profile checked · <time dateTime={leetCode.checkedOn}>11 Dec 2026</time></p>
-              </div>
               <ul className="record-list coding-profiles">
-                {codingProfiles.map(profile => <li key={profile.href}><a href={profile.href}>{profile.name} @{profile.handle}</a></li>)}
+                {codingProfiles.map(profile => (
+                  <li key={profile.href}>
+                    <h4><ExternalLink href={profile.href}>{profile.name} @{profile.handle}</ExternalLink></h4>
+                    <dl className="practice-stats">
+                      {profile.stats.map(({ label, value }) => (
+                        <div key={label}><dt>{label}</dt><dd>{value.toLocaleString('en-IN')}</dd></div>
+                      ))}
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+              <p className="panel-copy period">Profiles checked · <time dateTime={codingProfilesCheckedOn}>{activityDate.format(new Date(codingProfilesCheckedOn))}</time></p>
+            </article>
+            <article className="detail-panel" id="open-source">
+              <h3>Recent GitHub activity</h3>
+              <ul className="record-list github-activity">
+                {githubActivity.map(event => (
+                  <li key={event.href}>
+                    <p className="period">{event.action} · <time dateTime={event.date}>{activityDate.format(new Date(event.date))}</time></p>
+                    <h4><ExternalLink href={event.href}>{event.repository}</ExternalLink></h4>
+                  </li>
+                ))}
+              </ul>
+              <h3>Selected open-source contributions</h3>
+              <ul className="record-list">
+                {contributions.map(contribution => (
+                  <li key={contribution.href}>
+                    <p className="period">{contribution.status}</p>
+                    <h4><ExternalLink href={contribution.href}>{contribution.name}</ExternalLink></h4>
+                    <p>{contribution.detail}</p>
+                  </li>
+                ))}
               </ul>
             </article>
           </div>
+        </section>
+
+        <section id="education" className="portfolio-section">
+          <SectionTitle title="Education" />
+          <article className="detail-panel education-panel">
+            <h3>{education.degree}</h3>
+            <div className="panel-copy">
+              <p>{education.institution}</p>
+              <p>{education.period} · {education.location}</p>
+              <p>Expected graduation <time dateTime="2028-07">{education.expectedGraduation}</time></p>
+              <dl className="practice-stats education-stats">
+                <div><dt>Cumulative CGPA</dt><dd>{education.cgpa}/10</dd></div>
+                <div><dt>Latest semester SGPA</dt><dd>{education.semesterSgpa.at(-1)}/10</dd></div>
+              </dl>
+              <dl className="semester-grades" aria-label="Semester-wise SGPA out of 10">
+                {education.semesterSgpa.map((grade, index) => (
+                  <div key={index}><dt>Semester {index + 1}</dt><dd>{grade}</dd></div>
+                ))}
+              </dl>
+            </div>
+          </article>
         </section>
 
         <section id="achievements" className="portfolio-section">
@@ -142,22 +170,23 @@ export default function HomePage() {
               <h3>Additional projects</h3>
               <ul className="record-list">
                 {moreWork.map(project => <li key={project.name}>
-                  <h4>{project.href ? <a href={project.href}>{project.name}</a> : project.name}</h4>
+                  <h4>{project.href ? <ExternalLink href={project.href}>{project.name}</ExternalLink> : project.name}</h4>
                   <p>{project.description}</p>
-                  {'specHref' in project && project.specHref && <a className="text-link" href={project.specHref}>Backend POC specification</a>}
+                  {'specHref' in project && project.specHref && <ExternalLink className="text-link" href={project.specHref}>Backend POC specification</ExternalLink>}
                 </li>)}
               </ul>
             </article>
-            <article className="detail-panel">
+            <article className="detail-panel" id="credentials">
               <h3>Activities & selected credentials</h3>
               <ul className="record-list">
                 {activities.map(item => <li key={item.title}>
                   <p className="period">{item.label}</p>
-                  <h4>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h4>
+                  <h4>{item.href ? <ExternalLink href={item.href}>{item.title}</ExternalLink> : item.title}</h4>
                   <p>{item.detail}</p>
                 </li>)}
+                <li><h4><ExternalLink href={credlyProfileUrl}>View badge wallet on Credly</ExternalLink></h4></li>
                 {credentials.map(item => <li key={item.name}>
-                  <h4>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</h4>
+                  <h4>{item.href ? <ExternalLink href={item.href}>{item.name}</ExternalLink> : item.name}</h4>
                   <p>{item.issuer} · {item.date}</p>
                 </li>)}
               </ul>
@@ -171,8 +200,8 @@ export default function HomePage() {
             <p>Get in touch about engineering internships, infrastructure, or applied ML.</p>
             <div className="contact-box">
               <a href={`mailto:${contactEmail}`}><Image src="/assets/figma/email.svg" alt="" width={32} height={32} /> Email</a>
-              <a href={githubUrl}><Image src="/assets/figma/github.svg" alt="" width={32} height={32} /> GitHub</a>
-              <a href={linkedinUrl}><Image src="/assets/figma/linkedin.svg" alt="" width={32} height={32} /> LinkedIn</a>
+              <ExternalLink href={githubUrl}><Image src="/assets/figma/github.svg" alt="" width={32} height={32} /> GitHub</ExternalLink>
+              <ExternalLink href={linkedinUrl}><Image src="/assets/figma/linkedin.svg" alt="" width={32} height={32} /> LinkedIn</ExternalLink>
             </div>
           </div>
         </section>

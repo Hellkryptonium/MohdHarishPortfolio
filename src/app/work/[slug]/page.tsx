@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import ScreenshotFigure from '@/components/portfolio/ScreenshotFigure';
+import ExternalLink from '@/components/site/ExternalLink';
 import { projects, research } from '@/lib/portfolio';
 import { siteOrigin } from '@/lib/site';
 
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       title: `${project.name} · Project case study`,
       description: project.description,
       url: `/work/${project.slug}`,
-      images: [{ url: project.image.src, width: 960, height: 598, alt: project.image.alt }],
+      images: [{ url: project.image.src, width: project.image.width, height: project.image.height, alt: project.image.alt }],
     },
     twitter: { card: 'summary_large_image', images: [project.image.src] },
   };
@@ -38,12 +40,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 function ProjectLinks({ project }: { project: (typeof projects)[number] }) {
   return (
     <nav className="case-links" aria-label={`${project.name} project links`}>
-      <a className="outline-button solid" href={project.live}>Live project</a>
-      {project.demo && <a className="outline-button" href={project.demo}>Demo video</a>}
-      <a className="outline-button" href={project.code}>GitHub</a>
-      <a className="outline-button" href={project.docs}>Documentation</a>
-      {project.androidRelease && <a className="outline-button" href={project.androidRelease}>Android beta release</a>}
-      {project.wearRelease && <a className="outline-button" href={project.wearRelease}>Wear OS beta release</a>}
+      <ExternalLink className="outline-button solid" href={project.live}>Live project</ExternalLink>
+      {project.demo && <ExternalLink className="outline-button" href={project.demo}>Video demo</ExternalLink>}
+      <ExternalLink className="outline-button" href={project.code}>GitHub</ExternalLink>
+      <ExternalLink className="outline-button" href={project.docs}>Documentation</ExternalLink>
+      {project.androidRelease && <ExternalLink className="outline-button" href={project.androidRelease}>Android beta release</ExternalLink>}
+      {project.wearRelease && <ExternalLink className="outline-button" href={project.wearRelease}>Wear OS beta release</ExternalLink>}
     </nav>
   );
 }
@@ -59,7 +61,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     name: project.name,
     description: project.description,
     url: `${siteOrigin}/work/${project.slug}`,
-    author: { '@type': 'Person', name: 'Mohd Harish', url: siteOrigin },
+    contributor: { '@type': 'Person', name: 'Mohd Harish', url: siteOrigin },
     codeRepository: project.code,
   };
 
@@ -74,10 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <ProjectLinks project={project} />
       </header>
 
-      <figure className="case-cover">
-        <Image src={project.image.src} alt={project.image.alt} width={960} height={598} priority sizes="(max-width: 760px) 100vw, 1100px" />
-        <figcaption>{project.image.caption}</figcaption>
-      </figure>
+      <ScreenshotFigure screenshot={project.image} cover />
 
       <section className="case-section" id="overview">
         <h2>Overview</h2>
@@ -111,8 +110,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </section>
 
       <section className="case-section" id="contributions">
-        <h2>Contribution record</h2>
-        <p className="case-prose">{project.contributionNote}</p>
+        <h2>{project.role}</h2>
+        <p className="case-prose">{project.engineeringWork}</p>
+        <p className="case-prose project-credits">{project.credits}</p>
       </section>
 
       <section className="case-section case-two-column" id="engineering-decisions">
@@ -138,17 +138,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <h3>Interpretation and limitations</h3>
         <p>{research.limitations}</p>
         <div className="actions">
-          <a className="text-link" href={research.report}>Final research decision</a>
-          <a className="text-link" href={research.methods}>Experiment methods</a>
+          <ExternalLink className="text-link" href={research.report}>Final research decision</ExternalLink>
+          <ExternalLink className="text-link" href={research.methods}>Experiment methods</ExternalLink>
         </div>
       </section>}
 
       <section className="case-section" id="screenshots">
         <h2>Product screenshots</h2>
         <div className="screenshot-grid">
-          {project.screenshotViews.map(view => <div className="screenshot-placeholder" role="img" aria-label={`${view} screenshot awaiting review`} key={view}>
-            <span>{view}</span><strong>Reviewed capture pending</strong>
-          </div>)}
+          {project.screenshots.map(screenshot => <ScreenshotFigure screenshot={screenshot} key={screenshot.src} />)}
+          {project.missingScreenshot && <div className="screenshot-placeholder">
+            <span>{project.missingScreenshot}</span><strong>Screenshot unavailable</strong>
+          </div>}
         </div>
       </section>
 

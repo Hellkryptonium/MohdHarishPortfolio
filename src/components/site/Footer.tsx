@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { contactEmail, githubUrl, linkedinUrl } from '@/lib/site';
+import ExternalLink from './ExternalLink';
 
 export default function Footer() {
   return (
@@ -11,8 +12,8 @@ export default function Footer() {
           <p>Computer science student · Greater Noida</p>
         </div>
         <nav aria-label="Social and contact links">
-          <a href={githubUrl}>GitHub</a>
-          <a href={linkedinUrl}><Image src="/assets/figma/linkedin.svg" alt="" width={24} height={24} /> LinkedIn</a>
+          <ExternalLink href={githubUrl}>GitHub</ExternalLink>
+          <ExternalLink href={linkedinUrl}><Image src="/assets/figma/linkedin.svg" alt="" width={24} height={24} /> LinkedIn</ExternalLink>
           <a href={`mailto:${contactEmail}`}>Email</a>
         </nav>
       </div>

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import ExternalLink from '@/components/site/ExternalLink';
 import type { Project } from '@/lib/portfolio';
 
 export default function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
@@ -10,8 +11,8 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
           <Image
             src={project.image.src}
             alt={project.image.alt}
-            width={960}
-            height={598}
+            width={project.image.width}
+            height={project.image.height}
             sizes="(max-width: 740px) 88vw, 540px"
           />
         </Link>
@@ -21,11 +22,10 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         <p>{project.description}</p>
         <p className="project-stack">{project.technologies.join(' · ')}</p>
         <div className="actions">
-          <a className="outline-button solid" href={project.live}>Live project</a>
-          {project.demo
-            ? <a className="outline-button neutral" href={project.demo}>Video demo</a>
-            : project.androidRelease && <a className="outline-button neutral" href={project.androidRelease}>App download</a>}
-          <a className="outline-button neutral" href={project.code}>GitHub</a>
+          <ExternalLink className="outline-button solid" href={project.live}>Live project</ExternalLink>
+          {project.demo && <ExternalLink className="outline-button neutral" href={project.demo}>Video demo</ExternalLink>}
+          {project.appDownload && <ExternalLink className="outline-button neutral" href={project.appDownload}>App download</ExternalLink>}
+          <ExternalLink className="outline-button neutral" href={project.code}>GitHub</ExternalLink>
           <Link className="text-link case-study-link" href={`/work/${project.slug}`}>
             Read case study
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
