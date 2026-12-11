@@ -7,14 +7,22 @@ import '../styles/globals.css';
 
 const firaCode = localFont({ src: './fonts/fira-code.ttf', weight: '300 700', display: 'swap', variable: '--font-code' });
 const spaceGrotesk = localFont({ src: './fonts/space-grotesk.ttf', weight: '300 700', display: 'swap', variable: '--font-display' });
-const description = 'Mohd Harish is a computer science student in Greater Noida building AI infrastructure, email security tools, and applied machine learning projects.';
+const description = 'Mohd Harish is a computer science student focused on software engineering, backend infrastructure, and applied machine learning systems.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: 'Mohd Harish | Engineering Portfolio',
+  title: { default: 'Mohd Harish | Software Engineering Portfolio', template: '%s | Mohd Harish' },
   description,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', title: 'Mohd Harish | Engineering Portfolio', description, url: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Mohd Harish',
+    title: 'Mohd Harish | Software Engineering Portfolio',
+    description,
+    url: '/',
+    images: [{ url: '/assets/images/projects/horizon-preview.webp', width: 960, height: 598, alt: 'Horizon AI Runtime project preview' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Mohd Harish | Software Engineering Portfolio', description, images: ['/assets/images/projects/horizon-preview.webp'] },
   icons: { icon: '/assets/images/fav-icon.png' },
 };
 

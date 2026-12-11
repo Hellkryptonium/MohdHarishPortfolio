@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">ThreatTrace architecture</title>
+  <desc id="desc">Web and browser-extension clients send messages to an Express API. A shared parsing and analysis pipeline creates evidence-backed investigations in MongoDB and optionally calls reputation, BERT, and ClamAV services.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#005e56"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#71817d;stroke-width:2}.main{fill:#e2f1ed;stroke:#005e56}.soft{fill:#f2f4f1;stroke:#a8b1ac}.label{font:600 22px sans-serif;fill:#101c22}.sub{font:15px sans-serif;fill:#495758}.edge{stroke:#005e56;stroke-width:2.7;fill:none;marker-end:url(#arrow)}.dash{stroke:#687b75;stroke-width:2.3;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#f7f7f3"/>
+  <text x="48" y="52" class="sub" letter-spacing="2">THREATTRACE · SHARED INVESTIGATION PIPELINE</text>
+  <rect x="45" y="105" width="220" height="98" rx="4" class="box"/><text x="70" y="146" class="label">Web client</text><text x="70" y="176" class="sub">Next.js</text>
+  <rect x="45" y="245" width="220" height="98" rx="4" class="box"/><text x="70" y="286" class="label">Browser extension</text><text x="70" y="316" class="sub">Manifest V3</text>
+  <rect x="350" y="165" width="240" height="130" rx="4" class="main"/><text x="380" y="210" class="label">Express API</text><text x="380" y="241" class="sub">Normalize · parse · analyze</text><text x="380" y="270" class="sub">Evidence and deterministic score</text>
+  <rect x="690" y="165" width="230" height="130" rx="4" class="main"/><text x="720" y="210" class="label">Enrichment</text><text x="720" y="241" class="sub">Provider evidence</text><text x="720" y="270" class="sub">Optional model assistance</text>
+  <rect x="1000" y="85" width="160" height="90" rx="4" class="box"/><text x="1020" y="125" class="label">MongoDB</text><text x="1020" y="151" class="sub">Investigations</text>
+  <rect x="1000" y="215" width="160" height="90" rx="4" class="soft"/><text x="1020" y="255" class="label">Reputation</text><text x="1020" y="281" class="sub">DNS · RDAP · URL</text>
+  <rect x="1000" y="345" width="160" height="80" rx="4" class="soft"/><text x="1020" y="380" class="label">BERT API</text><text x="1020" y="405" class="sub">FastAPI · optional</text>
+  <rect x="690" y="380" width="230" height="80" rx="4" class="soft"/><text x="720" y="414" class="label">ClamAV wrapper</text><text x="720" y="440" class="sub">Authenticated scan API</text>
+  <path d="M265 154H350" class="edge"/><path d="M265 294H320Q350 294 350 270" class="edge"/>
+  <path d="M590 230H690" class="edge"/><path d="M920 205Q960 205 960 130H1000" class="edge"/>
+  <path d="M920 230H1000" class="edge"/><path d="M920 263Q960 263 960 385H1000" class="edge"/>
+  <path d="M805 295V380" class="edge"/>
+  <text x="49" y="510" class="sub">Provider credentials stay server-side; notification dispatch is process-local, not a durable queue.</text>
+</svg>

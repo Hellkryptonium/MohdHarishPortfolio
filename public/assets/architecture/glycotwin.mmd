@@ -1,0 +1,11 @@
+flowchart LR
+  Patient[Kotlin Android app] -->|HTTPS API| API[Express TypeScript API]
+  Doctor[Next.js doctor workspace] -->|HTTPS API| API
+  Watch[Wear OS companion] <-->|Wearable Data Layer| Patient
+  Health[Android Health Connect] -.->|Opt-in import| Patient
+  API -->|Drizzle ORM| DB[(PostgreSQL health records and consent)]
+  API -.->|Optional signed media URLs| Storage[Private object storage]
+  Patient -.->|Optional assistance| Gemini[Gemini service]
+  subgraph Research[Separate offline research]
+    NHANES[Experimental NHANES analysis]
+  end

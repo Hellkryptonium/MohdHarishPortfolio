@@ -6,8 +6,9 @@ import { resumeUrl } from '@/lib/site';
 
 const links = [
   { href: '/#work', label: 'Work' },
-  { href: '/#about', label: 'About' },
-  { href: '/#activity', label: 'Activity' },
+  { href: '/#research', label: 'Research' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#open-source', label: 'Open source' },
   { href: '/#contact', label: 'Contact' },
 ];
 

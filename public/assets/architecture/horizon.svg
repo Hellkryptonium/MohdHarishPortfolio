@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Horizon AI Runtime architecture</title>
+  <desc id="desc">The web client and worker agent communicate with an Express control plane, which persists metadata in PostgreSQL. The worker runs inference locally through Ollama. A standalone scheduler is not wired into deployment creation.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#005e56"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#71817d;stroke-width:2}.main{fill:#e2f1ed;stroke:#005e56}.soft{fill:#f2f4f1;stroke:#a8b1ac}.label{font:600 24px sans-serif;fill:#101c22}.sub{font:16px sans-serif;fill:#495758}.edge{stroke:#005e56;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#687b75;stroke-width:2.5;stroke-dasharray:8 8;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#f7f7f3"/>
+  <text x="52" y="58" class="sub" letter-spacing="2">HORIZON · IMPLEMENTED PROCESS BOUNDARIES</text>
+  <rect x="55" y="130" width="250" height="112" rx="4" class="box"/>
+  <text x="82" y="174" class="label">Web dashboard</text><text x="82" y="207" class="sub">Next.js · HTTPS REST</text>
+  <rect x="420" y="112" width="340" height="170" rx="4" class="main"/>
+  <text x="455" y="160" class="label">Control plane</text><text x="455" y="194" class="sub">Express · TypeScript</text><text x="455" y="224" class="sub">API · services · repositories</text><text x="455" y="254" class="sub">Inference queue is in-memory</text>
+  <rect x="870" y="80" width="270" height="116" rx="4" class="box"/>
+  <text x="900" y="125" class="label">PostgreSQL</text><text x="900" y="158" class="sub">Drizzle · migrations</text>
+  <rect x="420" y="360" width="340" height="118" rx="4" class="main"/>
+  <text x="455" y="408" class="label">Worker agent</text><text x="455" y="442" class="sub">Node.js · WebSocket · hardware</text>
+  <rect x="870" y="360" width="270" height="118" rx="4" class="box"/>
+  <text x="900" y="408" class="label">Ollama runtime</text><text x="900" y="442" class="sub">Local non-streaming inference</text>
+  <rect x="55" y="360" width="250" height="118" rx="4" class="soft"/>
+  <text x="82" y="408" class="label">Scheduler API</text><text x="82" y="442" class="sub">Separate from deployment flow</text>
+  <path d="M305 186H420" class="edge"/><text x="320" y="168" class="sub">REST</text>
+  <path d="M760 155H870" class="edge"/><text x="780" y="137" class="sub">Drizzle</text>
+  <path d="M590 360V282" class="edge"/><text x="610" y="328" class="sub">WebSocket</text>
+  <path d="M760 420H870" class="edge"/><text x="780" y="401" class="sub">runtime adapter</text>
+  <path d="M305 420H382Q400 420 400 400V300Q400 282 420 282" class="dash"/>
+  <text x="75" y="520" class="sub">Dashed boundary: deterministic resource matching is not the deployment-placement path.</text>
+</svg>

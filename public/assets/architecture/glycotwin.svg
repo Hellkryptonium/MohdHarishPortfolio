@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">GlycoTwin architecture</title>
+  <desc id="desc">The Android patient app and clinician dashboard connect to a TypeScript API and PostgreSQL. Wear OS and Health Connect are optional connected capabilities. Offline NHANES experiments are separate from the care workflow.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#005e56"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#71817d;stroke-width:2}.main{fill:#e2f1ed;stroke:#005e56}.soft{fill:#f2f4f1;stroke:#a8b1ac}.label{font:600 22px sans-serif;fill:#101c22}.sub{font:15px sans-serif;fill:#495758}.edge{stroke:#005e56;stroke-width:2.7;fill:none;marker-end:url(#arrow)}.dash{stroke:#687b75;stroke-width:2.3;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#f7f7f3"/>
+  <text x="48" y="52" class="sub" letter-spacing="2">GLYCOTWIN · CARE AND RESEARCH BOUNDARIES</text>
+  <rect x="55" y="105" width="245" height="108" rx="4" class="box"/><text x="80" y="148" class="label">Patient app</text><text x="80" y="181" class="sub">Kotlin · Jetpack Compose</text>
+  <rect x="55" y="280" width="245" height="108" rx="4" class="box"/><text x="80" y="323" class="label">Doctor workspace</text><text x="80" y="356" class="sub">Next.js</text>
+  <rect x="420" y="175" width="300" height="150" rx="4" class="main"/><text x="455" y="222" class="label">TypeScript API</text><text x="455" y="255" class="sub">Express · auth · consent</text><text x="455" y="285" class="sub">records · shared workspace</text>
+  <rect x="860" y="120" width="270" height="108" rx="4" class="box"/><text x="895" y="164" class="label">PostgreSQL</text><text x="895" y="197" class="sub">Drizzle · migrations</text>
+  <rect x="860" y="300" width="270" height="94" rx="4" class="soft"/><text x="895" y="339" class="label">Optional services</text><text x="895" y="370" class="sub">Health Connect · Gemini · B2</text>
+  <rect x="420" y="420" width="300" height="88" rx="4" class="soft"/><text x="455" y="456" class="label">Wear OS companion</text><text x="455" y="484" class="sub">Wearable Data Layer</text>
+  <rect x="860" y="440" width="270" height="72" rx="4" class="soft"/><text x="885" y="470" class="label">Offline NHANES</text><text x="885" y="495" class="sub">Separate research track</text>
+  <path d="M300 158H420" class="edge"/><path d="M300 334H380Q420 334 420 300" class="edge"/><path d="M720 220H860" class="edge"/>
+  <path d="M720 285H800Q830 285 830 347H860" class="dash"/><path d="M520 420V325" class="dash"/>
+  <text x="55" y="538" class="sub">Dashed lines denote opt-in integrations or a separate, non-clinical research system.</text>
+</svg>

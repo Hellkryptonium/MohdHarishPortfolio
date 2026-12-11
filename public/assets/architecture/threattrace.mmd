@@ -1,0 +1,12 @@
+flowchart LR
+  Web[Next.js web client] -->|Cookie-backed REST| API[Express API]
+  Extension[Manifest V3 extension] -->|Cookie-backed REST| API
+  Gmail[Gmail / Microsoft Graph] -->|Fetched messages and notifications| API
+  API --> Normalize[Normalize and parse message]
+  Normalize --> Analyze[Deterministic findings and score]
+  Analyze --> Enrich[Optional enrichment and ML assistance]
+  Enrich --> Store[(MongoDB investigations and alerts)]
+  Enrich --> Reputation[DNS / RDAP / reputation providers]
+  Enrich --> Model[FastAPI BERT service]
+  Enrich --> Scanner[Authenticated ClamAV wrapper]
+  Analyze -.->|Process-local dispatch| Alerts[Alerts and email reports]

@@ -1,0 +1,8 @@
+flowchart LR
+  Developer[Developer / dashboard] -->|HTTPS REST| Control[Express control plane]
+  Control -->|Drizzle ORM| Database[(PostgreSQL)]
+  Worker[Installed worker agent] <-->|WebSocket commands and heartbeats| Control
+  Worker -->|Local runtime adapter| Ollama[Ollama inference]
+  Control -->|Inference request| Queue[In-memory request queue]
+  Queue -->|Worker command| Worker
+  Scheduler[Standalone resource scheduler] -.->|Not used by deployment creation| Control
